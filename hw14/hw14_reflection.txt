@@ -1,0 +1,29 @@
+# Design Reflection: Date Display GUI 2 (JavaFX)
+**Student Name:** [Your Name]
+**Student ID:** [Your Student ID]
+
+## 1. Main Functionalities and Implementation
+The application is a reactive date manipulation tool. Key functionalities include:
+- **Base Date Selection:** Users can pick a starting date using a standard `DatePicker`.
+- **Dynamic Formatting:** A `ComboBox` allows switching between multiple date formats (Vietnamese, US, European).
+- **Date Arithmetic:** Users can add or subtract a numerical value `x` of Days, Months, or Years to the base date.
+- **Reactive UI:** The labels for the base date and the result date update instantly when the format is changed, without requiring a manual refresh.
+- **Input Validation:** The "Apply" button is dynamically disabled when input is invalid (empty, non-numeric, or negative), with real-time error messaging.
+
+## 2. Design Decisions and MVC Pattern
+I strictly followed the **Model-View-Controller (MVC)** pattern to ensure separation of concerns:
+- **Model (`DateModel`):** Holds the application state using JavaFX Properties (`ObjectProperty<LocalDate>` and `StringProperty`). It encapsulates the date calculation logic using `java.time.LocalDate`.
+- **View (`DateView.fxml`):** Defined declaratively using FXML. This separates the visual layout from the application logic, allowing for easier UI maintenance.
+- **Controller (`DateController`):** Manages the interaction. It uses **Property Binding** to synchronize the Model with the View. It observes UI events (like button clicks) and updates the Model, which in turn triggers UI updates via bindings.
+
+## 3. Improvements over Previous Version (Swing)
+The transition from Java Swing to JavaFX addressed several limitations:
+- **Reactivity:** In the Swing version, every change required manual `setText()` calls and complex `ActionListener` management. JavaFX's binding system allows for a more "reactive" approach where the UI reflects the Model state automatically.
+- **Modularity:** FXML provides a much cleaner way to define the UI compared to hardcoded Swing layout managers.
+- **User Experience:** The automatic disabling of the "Apply" button based on input validity provides a smoother, error-prone experience compared to Swing's pop-up error dialogs.
+
+## 4. JavaFX Properties and Binding Usage
+- **Bidirectional Binding:** Used `bindBidirectional()` to sync the `DatePicker` value with the `baseDate` property in the Model.
+- **Custom String Bindings:** Used `Bindings.createStringBinding()` to format the `baseDate` and `resultDate` based on the `formatPattern` property. This ensures that changing the format dropdown instantly updates both date labels.
+- **Boolean Binding:** The `applyButton.disableProperty()` is bound to a calculation that checks if the `xTextField` contains a valid non-negative long.
+- **Observable Collections:** `FXCollections.observableArrayList` was used to populate the `ComboBox` items, allowing the UI to stay in sync with the underlying data list.
